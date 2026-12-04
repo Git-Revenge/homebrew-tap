@@ -1,6 +1,6 @@
 cask "gitrevenge" do
-  version "1.2.1"
-  sha256 "325430a76d68868856c1dbe39a9e19a3dcd55fc0b9f855ff3c659078f5e99cdc"
+  version "1.2.2"
+  sha256 "825d6b435afbb72c224b97cb557606185835a58463327227c07c7e382bf196d7"
 
   url "https://github.com/Git-Revenge/GitRevenge/releases/download/v#{version}/GitRevenge-#{version}-macos-universal.dmg"
   name "Git Revenge"
