@@ -18,11 +18,19 @@ cask "gitrevenge" do
   # The `gitrevenge` command for a terminal, as the app's own "Install the gitrevenge command"
   # writes it. It returns at once. `open -a` hands a running app no arguments, so -n starts
   # another, which passes them to the one running and exits; and `open` starts the app in /,
-  # so the app is told the folder the command was run in, for `gitrevenge .`.
+  # so the app is told the folder the command was run in, for `gitrevenge .`. --version and
+  # --help run the app's binary itself, which prints them and exits: `open` would lose them.
   command_wrapper "gitrevenge",
                   content: <<~SH
                     #!/bin/sh
+                    case "$1" in --version|-v|--help|-h) exec "#{appdir}/Git Revenge.app/Contents/MacOS/gitrevenge" "$@" ;; esac
                     exec /usr/bin/open -n -a "#{appdir}/Git Revenge.app" --env GITREVENGE_CWD="$PWD" --args "$@"
+                  SH
+  # `git revenge`: git runs git-revenge from the PATH.
+  command_wrapper "git-revenge",
+                  content: <<~SH
+                    #!/bin/sh
+                    exec "#{HOMEBREW_PREFIX}/bin/gitrevenge" "$@"
                   SH
 
   zap trash: [
