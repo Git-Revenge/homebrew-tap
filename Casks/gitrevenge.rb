@@ -12,7 +12,7 @@ cask "gitrevenge" do
     strategy :github_latest
   end
 
-  depends_on :macos
+  depends_on macos: :ventura
 
   app "Git Revenge.app"
   # The `gitrevenge` command for a terminal. It opens the app the way Finder does, so it
