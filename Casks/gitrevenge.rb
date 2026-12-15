@@ -15,11 +15,15 @@ cask "gitrevenge" do
   depends_on macos: :ventura
 
   app "Git Revenge.app"
-  # The `gitrevenge` command for a terminal. It opens the app the way Finder does, so it
-  # returns at once and brings a running Git Revenge forward instead of starting another.
+  # The `gitrevenge` command for a terminal, as the app's own "Install the gitrevenge command"
+  # writes it. It returns at once. `open -a` hands a running app no arguments, so -n starts
+  # another, which passes them to the one running and exits; and `open` starts the app in /,
+  # so the app is told the folder the command was run in, for `gitrevenge .`.
   command_wrapper "gitrevenge",
-                  executable: "/usr/bin/open",
-                  args:       ["-a", "#{appdir}/Git Revenge.app", "--args"]
+                  content: <<~SH
+                    #!/bin/sh
+                    exec /usr/bin/open -n -a "#{appdir}/Git Revenge.app" --env GITREVENGE_CWD="$PWD" --args "$@"
+                  SH
 
   zap trash: [
     "~/Library/Application Support/GitRevenge",
